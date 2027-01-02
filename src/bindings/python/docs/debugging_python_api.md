@@ -59,7 +59,7 @@ Create a launch configuration in your workspace's `.vscode/launch.json`:
             "program": "/path/to/your/python",
             "args": [
                 "-m", "pytest", 
-                "tests/test_runtime/test_tensor.py::test_tensor_from_numpy",
+                "tests/test_runtime/test_tensor.py::test_init_with_numpy_shared_memory",
                 "-v"
             ],
             "stopAtEntry": false,
@@ -140,9 +140,8 @@ And set a breakpoint in the `get_size()` method implementation.
 You can use an existing test that calls `get_size()`. For example, `tests/test_runtime/test_tensor.py` contains:
 
 ```python
-def test_tensor_from_numpy():
-    arr = np.array([1, 2, 3])
-    ov_tensor = ov.Tensor(arr)
+def test_init_with_numpy_shared_memory(ov_type, numpy_dtype):
+    ...
     assert ov_tensor.get_size() == arr.size  # This calls C++ code
 ```
 
@@ -153,7 +152,7 @@ Modify the `args` in your launch configuration to run this specific test:
 ```json
 "args": [
     "-m", "pytest", 
-    "tests/test_runtime/test_tensor.py::test_tensor_from_numpy",
+    "tests/test_runtime/test_tensor.py::test_init_with_numpy_shared_memory",
     "-v", "-s"
 ]
 ```

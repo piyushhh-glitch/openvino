@@ -356,7 +356,7 @@ You can force a specific implementation for chosen primitives by setting ```OV_G
 ## Layer in/out buffer dumps
 
 In some cases, you might want to get actual values in each layer execution to compare it with some reference blob. To do that, choose the
-`OV_GPU_DUMP_TENSORS_PATH` option in debug config. For the usage of debug config, see [link](#how-to-check-debug-config-works.
+`OV_GPU_DUMP_TENSORS_PATH` option in debug config. For the usage of debug config, see [link](#how-to-check-debug-config-works).
 
 As a prerequisite, enable `ENABLE_DEBUG_CAPS` from the cmake configuration.
 
